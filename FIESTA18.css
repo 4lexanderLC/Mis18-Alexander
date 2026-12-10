@@ -351,3 +351,13 @@ body{
 .photo-sheet>[hidden]{display:none}
 .gallery-tile video{pointer-events:none}
 .gallery-video-badge{position:absolute;bottom:10px;left:10px;z-index:1;padding:6px 10px;border-radius:20px;background:rgba(0,0,0,.75);color:#fff;font:14px var(--sans)}
+
+/* Aviso para deslizar */
+.scroll-hint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 20px 8px;border-radius:999px;
+  background:rgba(10,17,40,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(192,199,209,.22);
+  color:var(--silver);font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;transition:opacity .4s ease}
+.scroll-hint span{margin-right:-.3em}
+.scroll-hint svg{animation:scroll-hint 1.8s ease-in-out infinite}
+.scroll-hint.gone{opacity:0}
+@keyframes scroll-hint{0%,100%{transform:translateY(-1px);opacity:.5}50%{transform:translateY(3px);opacity:1}}

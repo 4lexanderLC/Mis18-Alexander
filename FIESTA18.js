@@ -95,6 +95,10 @@ function setupReveal(){
   $$('.rv').forEach(el=>{ if(el.getBoundingClientRect().top>innerHeight*.9){ el.classList.add('pre'); io.observe(el);} });
 }
 
+/* Aviso para deslizar: solo se ve al inicio de la invitación */
+const scrollHint=$('#scrollHint');
+addEventListener('scroll',()=>scrollHint.classList.toggle('gone',scrollY>40),{passive:true});
+
 /* Cuenta regresiva */
 function tick(){
   let s = Math.max(0, Math.floor((D-Date.now())/1000));
