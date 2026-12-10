@@ -198,6 +198,14 @@ const P = (()=>{
 const galleryPage = $('#galleryPage');
 let galleryPhotos = [], photoIndex = 0, galleryScroll = 0;
 let carouselTimer=null, carouselPlaying=false;
+/* Recuerda entre visitas si el carrusel se dejó en pausa. */
+const PAUSE_KEY='fiesta18-carrusel-pausado';
+let carouselPaused=false;
+try{carouselPaused=localStorage.getItem(PAUSE_KEY)==='1';}catch(_){}
+function saveCarouselPaused(paused){
+  carouselPaused=paused;
+  try{localStorage.setItem(PAUSE_KEY,paused?'1':'0');}catch(_){}
+}
 function watchGalleryVideo(){
   if(carouselPlaying && galleryPhotos.length>1 && !document.hidden && !$('#galleryVideo').hidden){
     clearTimeout(carouselTimer);
@@ -225,7 +233,7 @@ function scheduleCarousel(){
 }
 function startGalleryCarousel(index=0){
   if(!galleryPhotos.length)return;
-  photoIndex=index;carouselPlaying=true;updateCarouselButton();
+  photoIndex=index;carouselPlaying=!carouselPaused;updateCarouselButton();
   openModal('photoModal');showGalleryPhoto();
 }
 function renderGallery(){
@@ -315,6 +323,7 @@ $('#galleryFull').addEventListener('load',scheduleCarousel);
 $('#galleryFull').addEventListener('error',scheduleCarousel);
 $('#galleryVideo').addEventListener('ended',()=>{if(carouselPlaying)movePhoto(1);});
 $('#carouselToggle').addEventListener('click',()=>{
+  saveCarouselPaused(carouselPlaying);
   if(carouselPlaying){stopCarousel();$('#galleryVideo').pause();}
   else{carouselPlaying=true;updateCarouselButton();if(!$('#galleryVideo').hidden)playGalleryVideo();else scheduleCarousel();}
 });
